@@ -1,0 +1,636 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+    body {
+        font-family: "Arial Black", Gadget, sans-serif;
+        margin: 0;           
+        padding-top: 80px;
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    .Head {
+        position: fixed; 
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: rgba(0, 0, 255, 0.7); 
+        backdrop-filter: blur(10px);
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        border-radius: 0 0 30px 30px;
+        font-family: "Arial Black", Gadget, sans-serif;
+        z-index: 1001;
+        margin: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-sizing: border-box;
+    }
+    
+    .Head h1 {
+        margin: 0;
+        font-size: 36px;
+        flex-grow: 1;
+        text-align: center;
+    }
+    
+    .nav-buttons {
+        display: flex;
+        gap: 10px;
+        padding: 0 20px;
+    }
+    
+    .nav-btn {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 8px 15px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50px;
+        font-family: "Arial Black", sans-serif;
+        font-size: 14px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: 0.3s;
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .nav-btn:hover {
+        background-color: rgba(255, 255, 255, 0.4);
+        transform: scale(1.05);
+        border-color: white;
+    }
+
+    .scale-hover {
+        transition: transform 0.3s;
+    }
+    
+    .scale-hover:hover {
+        transform: scale(1.01);
+    }
+
+    iframe {
+        border-radius: 30px;
+        margin-left: 500px;
+        width: 800px;
+        height: 450px;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    section {
+        scroll-margin-top: 100px;
+    }
+
+    /* Адаптация для разных экранов - сохраняем оригинальное расположение на широких */
+    @media (max-width: 1800px) {
+        iframe {
+            margin-left: 400px;
+        }
+    }
+    
+    @media (max-width: 1600px) {
+        [style*="margin-left: 1270px"] {
+            margin-left: 1000px !important;
+        }
+        
+        [style*="margin-left: 1000px"] {
+            margin-left: 800px !important;
+        }
+        
+        [style*="margin-left: 700px"] {
+            margin-left: 500px !important;
+        }
+        
+        iframe {
+            margin-left: 300px;
+        }
+    }
+    
+    @media (max-width: 1400px) {
+        [style*="margin-left: 1270px"] {
+            margin-left: 800px !important;
+        }
+        
+        [style*="margin-left: 1000px"] {
+            margin-left: 600px !important;
+        }
+        
+        [style*="margin-left: 700px"] {
+            margin-left: 400px !important;
+        }
+        
+        [style*="margin-left: 500px"] {
+            margin-left: 300px !important;
+        }
+        
+        iframe {
+            margin-left: 200px;
+        }
+    }
+    
+    /* Критическая ширина - когда блоки начинают вылезать за экран */
+    @media (max-width: 1200px) {
+        /* Уменьшаем блоки */
+        [style*="width: 500px"] {
+            width: 400px !important;
+        }
+        
+        [style*="width: 200px"] {
+            width: 150px !important;
+        }
+        
+        /* Корректируем отступы */
+        [style*="margin-left: 1270px"] {
+            margin-left: 700px !important;
+        }
+        
+        [style*="margin-left: 1000px"] {
+            margin-left: 500px !important;
+        }
+        
+        [style*="margin-left: 700px"] {
+            margin-left: 350px !important;
+        }
+        
+        [style*="margin-left: 500px"]:not([style*="margin-left: 500px;"]) {
+            margin-left: 250px !important;
+        }
+        
+        [style*="margin-left: 400px"] {
+            margin-left: 200px !important;
+        }
+        
+        [style*="margin-left: 300px"] {
+            margin-left: 150px !important;
+        }
+        
+        iframe {
+            margin-left: 100px;
+            width: 600px;
+            height: 338px;
+        }
+    }
+    
+    @media (max-width: 1000px) {
+        /* Шапка адаптируется */
+        .Head {
+            flex-wrap: wrap;
+            padding: 10px;
+        }
+        
+        .Head h1 {
+            font-size: 28px;
+            width: 100%;
+            order: -1;
+            margin: 10px 0;
+        }
+        
+        .nav-buttons {
+            justify-content: center;
+        }
+        
+        /* Все блоки с фиксированной шириной становятся резиновыми и центрируются */
+        [style*="width: 500px"],
+        [style*="width: 500px"] {
+            width: 90% !important;
+            max-width: 500px;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            position: relative !important;
+            left: 0 !important;
+            float: none !important;
+            clear: both !important;
+        }
+        
+        [style*="width: 200px"] {
+            width: 150px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+        
+        [style*="width: 100px"] {
+            width: 80px !important;
+        }
+        
+        /* Текст выравниваем */
+        h1, h2, h3, h4, h5, h6 {
+            text-align: center !important;
+            margin-left: 20px !important;
+            margin-right: 20px !important;
+        }
+        
+        /* Секция why - особый случай, сохраняем обтекание */
+        #why [style*="width: 100px"] {
+            float: left !important;
+            margin-left: 20px !important;
+            margin-right: 20px !important;
+        }
+        
+        #why h4, #why h6 {
+            text-align: left !important;
+            margin-left: 120px !important;
+        }
+        
+        iframe {
+            margin-left: auto !important;
+            margin-right: auto !important;
+            display: block;
+            width: 90%;
+            max-width: 800px;
+            height: auto;
+            aspect-ratio: 16/9;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        body {
+            padding-top: 120px;
+        }
+        
+        .Head h1 {
+            font-size: 24px;
+        }
+        
+        .nav-btn {
+            font-size: 12px;
+            padding: 5px 10px;
+        }
+        
+        /* Категории */
+        #categories h2, #categories h4 {
+            margin-left: 20px !important;
+            margin-right: 20px !important;
+            text-align: left !important;
+        }
+        
+        /* Секция why на телефонах */
+        #why [style*="width: 100px"] {
+            width: 60px !important;
+            padding: 30px 0 !important;
+            margin-left: 10px !important;
+        }
+        
+        #why h4 {
+            margin-left: 90px !important;
+            font-size: 18px !important;
+        }
+        
+        #why h6 {
+            margin-left: 90px !important;
+            font-size: 14px !important;
+        }
+        
+        /* Кнопка регистрации */
+        button[style*="padding: 20px 60px"] {
+            padding: 15px 30px !important;
+            font-size: 18px !important;
+            width: 90%;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        #why h4 {
+            margin-left: 70px !important;
+            font-size: 16px !important;
+        }
+        
+        #why h6 {
+            margin-left: 70px !important;
+            font-size: 12px !important;
+        }
+        
+        #why [style*="width: 100px"] {
+            width: 50px !important;
+            padding: 25px 0 !important;
+        }
+    }
+    </style>
+</head>
+<body>
+    
+    <div class="Head">
+        <div class="nav-buttons" style="margin-left: 20px;">
+            <a href="#about" class="nav-btn">О проекте</a>
+            <a href="#features" class="nav-btn">Возможности</a>
+            <a href="#categories" class="nav-btn">Категории</a>
+        </div>
+        
+        <h1>ШКОЛА БУДУЩЕГО</h1>
+        
+        <div class="nav-buttons" style="margin-right: 20px;">
+            <a href="#why" class="nav-btn">Преимущества</a>
+            <a href="#junior" class="nav-btn">Начинающие</a>
+            <a href="#senior" class="nav-btn">Лучшие</a>
+            <a href="#top" class="nav-btn">↑</a>
+        </div>
+    </div> 
+    
+    <br><br>
+
+    <section id="about">
+        <div style="width: 100%; 
+                    background-color: #AFDAFC; 
+                    color: white; 
+                    padding: 20px 0; 
+                    padding-left: 30px; 
+                    text-align: left; 
+                    font-family: 'Arial Black', sans-serif; 
+                    box-sizing: border-box;">
+            <h2>Что такое «Школа будущего»</h2>
+            Это комплексная цифровая платформа и инфраструктурное решение,<br> разработанное для трансформации традиционного учебного заведения в современный образовательный центр.
+        </div>
+    </section>
+
+    <!-- ВСЕ БЛОКИ ОСТАЮТСЯ НА СВОИХ МЕСТАХ -->
+    <div style="width: 500px; 
+                margin-left: 1000px; 
+                margin-top: -20px;     
+                background-color: #6AFC; 
+                color: white; 
+                padding: 20px 0; 
+                padding-left: 30px; 
+                text-align: left; 
+                font-family: 'Arial Black', sans-serif; 
+                box-sizing: border-box;
+                border-radius: 40px">
+        <h2>Решение автоматизирует административные, образовательные и финансовые процессы:</h2>
+    </div>
+
+    <div style="width: 200px; 
+                margin-left: 50px; 
+                margin-top: -20px;     
+                background-color: #1560BD; 
+                color: #0095B6; 
+                padding: 100px 0; 
+                padding-left: 20px; 
+                text-align: center; 
+                font-family: 'Arial Black', sans-serif; 
+                box-sizing: border-box;
+                border-radius: 100px"></div>
+
+    <section id="features">
+        <div class="scale-hover" style="width: 500px; 
+                    margin-left: 300px; 
+                    margin-top: -20px;     
+                    background-color: rgba(0, 0, 255, 0.7);  
+                    color: #fff; 
+                    padding: 20px 0; 
+                    padding-left: 30px; 
+                    text-align: left; 
+                    font-family: 'Arial Black', sans-serif; 
+                    box-sizing: border-box;
+                    border-radius: 40px">
+            <h1><strong>Цифровизация учебных планов и персонализация образовательных траекторий</strong></h1>
+        </div>
+
+        <div class="scale-hover" style="width: 500px; 
+                    margin-left: 700px; 
+                    margin-top: -20px;     
+                    background-color: rgba(0, 255, 0, 0.7);  
+                    color: #fff; 
+                    padding: 20px 0; 
+                    padding-left: 30px; 
+                    text-align: left; 
+                    font-family: 'Arial Black', sans-serif; 
+                    box-sizing: border-box;
+                    border-radius: 40px">
+            <h1><strong>Автоматизация управления талантами и проектными работами учащихся</strong></h1>
+        </div>
+
+        <div class="scale-hover" style="width: 500px; 
+                    margin-left: 300px; 
+                    margin-top: -20px;     
+                    background-color: rgba(255, 0, 0, 0.7);  
+                    color: #fff; 
+                    padding: 20px 0; 
+                    padding-left: 30px; 
+                    text-align: left; 
+                    font-family: 'Arial Black', sans-serif; 
+                    box-sizing: border-box;
+                    border-radius: 40px">
+            <h1><strong>Внедрение гибких форматов обучения (гибридные классы, асинхронные модули)</strong></h1>
+        </div>
+
+        <div class="scale-hover" style="width: 500px; 
+                    margin-left: 700px; 
+                    margin-top: -20px;     
+                    background-color: rgba(255, 255, 0, 0.7); 
+                    color: #fff; 
+                    padding: 20px 0; 
+                    padding-left: 30px; 
+                    text-align: left; 
+                    font-family: 'Arial Black', sans-serif; 
+                    box-sizing: border-box;
+                    border-radius: 40px;">
+            <h1><strong>Учет внеучебной занятости и дополнительного образования</strong></h1>
+        </div>
+    </section>
+
+    <div style="width: 200px; 
+                margin-left: 1270px; 
+                margin-top: -20px;     
+                background-color: #1560BD; 
+                color: #0095B6; 
+                padding: 100px 0; 
+                padding-left: 20px; 
+                text-align: center; 
+                font-family: 'Arial Black', sans-serif; 
+                box-sizing: border-box;
+                border-radius: 100px"></div>
+
+    <div style="width: 500px; 
+                margin-left: 500px; 
+                margin-top: -20px;     
+                background-color: #6AFC; 
+                color: white; 
+                padding: 20px 0; 
+                padding-left: 30px; 
+                text-align: center; 
+                font-family: 'Arial Black', sans-serif; 
+                box-sizing: border-box;
+                border-radius: 40px">
+        <h2><strong>Модульная система</strong></h2>
+    </div> 
+    
+    <br><br><br>
+
+    <section id="categories">
+        <h2 style="color: #669aff; margin-left: 100px;">1. Ученики углубленной специальности</h2>
+        <h4 style="color: #8ab2ff; margin-left: 100px;">Обучающиеся, которые выбрали индивидуальную траекторию обучения с углубленным изучением профильных предметов сверх базовой программы. Участвуют в профильных олимпиадах и конкурсах.</h4>
+        <br> 
+        <h2 style="color: #669aff; margin-left: 100px;">2. Одаренные дети</h2>
+        <h4 style="color: #8ab2ff; margin-left: 100px;">Категория учащихся, демонстрирующих высокие интеллектуальные или творческие способности. Участники школьных, муниципальных и региональных этапов олимпиад, победители конкурсов.</h4>
+        <br> 
+        <h2 style="color: #669aff; margin-left: 100px;">3. Исследовательские классы</h2>
+        <h4 style="color: #8ab2ff; margin-left: 100px;">Группа учеников, занимающихся проектной и научно-исследовательской деятельностью. Готовят индивидуальные проекты, выступают на научно-практических конференциях.</h4>
+        <br> 
+        <h2 style="color: #669aff; margin-left: 100px;">4. Творческие коллективы</h2>
+        <h4 style="color: #8ab2ff; margin-left: 100px;">Учащиеся, занятые в системе дополнительного образования: хореография, вокал, театральные студии, художественные мастерские. Учитываются для отчетов по внеурочной занятости.</h4>
+        <br> 
+        <h2 style="color: #669aff; margin-left: 100px;">5. Спортивные секции</h2>
+        <h4 style="color: #8ab2ff; margin-left: 100px;">Категория детей, посещающих школьные спортивные кружки и секции. Важно для отчетов по охвату дополнительным образованием и здоровьесбережению.</h4>
+        <br> 
+        <h2 style="color: #669aff; margin-left: 100px;">6. Группы коррекционного развития</h2>
+        <h4 style="color: #8ab2ff; margin-left: 100px;">Учащиеся с особыми образовательными потребностями, занимающиеся по адаптированным программам. Требуют отдельного педагогического учета и отчетности.</h4>
+    </section>
+    
+    <br><br><br>
+
+    <section id="why">
+        <h1 style="color: #669aff; margin-left: 500px;">Почему именно наша школа:</h1>
+        <br><br><br>
+
+        <div style="width: 100px; margin-left: 100px; margin-top: -20px; background-color: rgba(10, 10, 255, 0.1); color: #0095B6; padding: 50px 0; padding-left: 20px; text-align: center; font-family: 'Arial Black', sans-serif; box-sizing: border-box; border-radius: 100px"></div>
+        <h4 style="color: #669aff; margin-left: 205px; margin-top: -100px;">Модульность</h4>
+        <h6 style="color: #8ab2ff; margin-left: 205px; margin-top: -10px;">Модульная система образования даёт возможность распределить учеников по углублённым профилям и даёт упор на те предметы которые пригодятся по специальности</h6>
+        <br><br><br><br>
+
+        <div style="width: 100px; margin-left: 100px; margin-top: -20px; background-color: rgba(10, 10, 255, 0.1); color: #0095B6; padding: 50px 0; padding-left: 20px; text-align: center; font-family: 'Arial Black', sans-serif; box-sizing: border-box; border-radius: 100px"></div>
+        <h4 style="color: #669aff; margin-left: 205px; margin-top: -100px;">Надежность</h4>
+        <h6 style="color: #8ab2ff; margin-left: 205px; margin-top: -10px;">Программная часть нашего обучения и программ находится на отдельных надёжных серверах, доступ от которых имеется лишь у директора компании</h6>
+        <br><br><br><br>
+
+        <div style="width: 100px; margin-left: 100px; margin-top: -20px; background-color: rgba(10, 10, 255, 0.1); color: #0095B6; padding: 50px 0; padding-left: 20px; text-align: center; font-family: 'Arial Black', sans-serif; box-sizing: border-box; border-radius: 100px"></div>
+        <h4 style="color: #669aff; margin-left: 205px; margin-top: -100px;">Легкая интеграция</h4>
+        <h6 style="color: #8ab2ff; margin-left: 205px; margin-top: -10px;">Система интегрирована с порталами онлайн дневников (включая такие сервисы как dnevnik.ru), СКУД, работающими в регионе транспортными проектами и государственными системами типа ЕСИА, "Контингент" и т.д.</h6>
+        <br><br><br><br>
+
+        <div style="width: 100px; margin-left: 100px; margin-top: -20px; background-color: rgba(10, 10, 255, 0.1); color: #0095B6; padding: 50px 0; padding-left: 20px; text-align: center; font-family: 'Arial Black', sans-serif; box-sizing: border-box; border-radius: 100px"></div>
+        <h4 style="color: #669aff; margin-left: 205px; margin-top: -100px;">Гибкость</h4>
+        <h6 style="color: #8ab2ff; margin-left: 205px; margin-top: -10px;">Благодаря наличию многофункциональных настроек, система быстро адаптируется под условия и требования любого ученика или учебного заведения.</h6>
+    </section>
+
+    <br><br><br><br><br><br>
+
+    <section id="junior">
+        <h1 style="color: #8ab2ff; margin-left: 400px;">Разработки наших начинающих учеников:</h1>
+        <h2 style="color: #669aff; margin-left: 100px;">Благодаря технологии 3D печати и настраиваемых станков каждый сможет создать полноразмерный проект, который можно будет воссоздать в реальный элемент мебели и т.п.</h2>
+
+        <div class="sketchfab-embed-wrapper"> 
+            <iframe title="Sofa" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" src="https://sketchfab.com/models/0c84de4f3f094fe686912325f981dd47/embed"></iframe>
+        </div>
+        <br><br><br>
+        <div class="sketchfab-embed-wrapper"> 
+            <iframe title="Work Place" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" src="https://sketchfab.com/models/09a3277d645b4d9f916a0897590aac42/embed"></iframe>
+        </div>
+        <br><br><br>
+        <div class="sketchfab-embed-wrapper"> 
+            <iframe title="School Class" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" src="https://sketchfab.com/models/fd32d996e3904fcba183823b0e2d15e1/embed"></iframe>
+        </div>
+    </section>
+
+    <br><br><br><br><br><br>
+
+    <section id="senior">
+        <h1 style="color: #8ab2ff; margin-left: 400px;">Разработки наших лучших учеников:</h1>
+        <div class="sketchfab-embed-wrapper"> 
+            <iframe title="Dodge SRT Viper GTS-R" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" src="https://sketchfab.com/models/e984e36cabe943e1b953a276f145ecdf/embed"></iframe>
+        </div>
+        <br><br><br>
+        <div class="sketchfab-embed-wrapper"> 
+            <iframe title="Open Concept Modern Apartment" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" src="https://sketchfab.com/models/c0b5e259d6d7412a8c665c1875a0e1ca/embed"></iframe>
+        </div>
+        <br><br><br>
+        <div class="sketchfab-embed-wrapper"> 
+            <iframe title="Realistic PBR Polaroid camera and flash" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" src="https://sketchfab.com/models/9920c2e972734fb5ac9de10ff83b0b78/embed"></iframe>
+        </div>
+    </section>
+    
+    <br> <br> <br> <br>
+    
+    <div style="width: 80%; 
+            margin: 100px auto;     
+            background: linear-gradient(135deg, #6AFC, #1560BD); 
+            color: white; 
+            padding: 50px; 
+            text-align: center; 
+            font-family: 'Arial Black', sans-serif; 
+            box-sizing: border-box;
+            border-radius: 60px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+    <h1 style="font-size: 48px;"> БУДУЩЕЕ УЖЕ ЗДЕСЬ!</h1>
+    <h2 style="margin: 30px 0;">Стань учеником школы будущего</h2>
+    <p style="font-size: 18px; margin: 30px 0;">Пройди простую регистрацию и открой мир современных технологий</p>
+    
+    <button onclick="document.getElementById('registerModal').style.display='block'" 
+            style="background-color: darkblue; color: lightblue; padding: 20px 60px; border-radius: 60px; text-decoration: none; font-size: 24px; display: inline-block; margin-top: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); border: none; cursor: pointer; font-family: 'Arial Black'">
+        ЗАРЕГИСТРИРОВАТЬСЯ
+    </button>
+    
+    <p style="font-size: 14px; margin-top: 30px;">Нажимая на кнопку, вы соглашаетесь с условиями пользовательского соглашения</p>
+</div>
+
+<div id="registerModal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); backdrop-filter: blur(5px); overflow-y: auto;">
+    
+    <div style="background: linear-gradient(135deg, #6AFC, #1560BD); color: white; width: 90%; max-width: 500px; margin: 50px auto; padding: 40px 20px; border-radius: 60px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); position: relative; font-family: 'Arial Black', sans-serif;">
+        
+        <span onclick="document.getElementById('registerModal').style.display='none'" 
+              style="position: absolute; top: 20px; right: 30px; font-size: 40px; cursor: pointer; color: white;">&times;</span>
+        
+        <h2 style="text-align: center; font-size: 32px;">РЕГИСТРАЦИЯ</h2>
+        <p style="text-align: center; margin-bottom: 30px;">Заполни форму чтобы стать учеником</p>
+        
+        <form style="display: flex; flex-direction: column; gap: 20px;">
+            <input type="text" placeholder="Имя и фамилия" 
+                   style="padding: 15px; border-radius: 40px; border: none; font-family: 'Arial Black'; font-size: 16px; width: 100%;">
+            
+            <input type="email" placeholder="Электронная почта" 
+                   style="padding: 15px; border-radius: 40px; border: none; font-family: 'Arial Black'; font-size: 16px; width: 100%;">
+            
+            <input type="tel" placeholder="Номер телефона" 
+                   style="padding: 15px; border-radius: 40px; border: none; font-family: 'Arial Black'; font-size: 16px; width: 100%;">
+            
+            <select style="padding: 15px; border-radius: 40px; border: none; font-family: 'Arial Black'; font-size: 16px; width: 100%;">
+                <option>Выбери класс</option>
+                <option>5-6 класс</option>
+                <option>7-8 класс</option>
+                <option>9-11 класс</option>
+            </select>
+            
+            <label style="font-size: 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <input type="checkbox"> Я соглашаюсь с условиями обработки данных
+            </label>
+            
+            <button type="submit" style="background-color: darkblue; color: lightblue; padding: 20px; border-radius: 60px; border: none; font-size: 20px; font-family: 'Arial Black'; cursor: pointer; margin-top: 20px; width: 100%;">
+                ОТПРАВИТЬ
+            </button>
+        </form>
+    </div>
+</div>
+
+<br> <br> <br>
+
+<div style="width: 100%; 
+            background-color: #1c1c1c; 
+            color: white; 
+            padding: 30px 20px; 
+            text-align: center; 
+            font-family: 'Arial Black', sans-serif; 
+            box-sizing: border-box;">
+    <h6>Данный сайт не является настоящим сайтом учебного заведения - это всего лишь тестирование навыков HTML и попытка создания профессионального проекта</h6>
+    
+    <h5><strong>Сделан @zaza (псевдоним)</strong></h5>
+    <h6>©2026 "future school"</h6>
+
+    <br>
+
+    <h6>Исходные данные - отсутствуют (всё оригинально), целевая аудитория - родители/подростки/учителя</h6>
+</div>
+
+<script>
+    // Закрытие модального окна по клику вне его
+    window.onclick = function(event) {
+        var modal = document.getElementById('registerModal');
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+
+</body>
